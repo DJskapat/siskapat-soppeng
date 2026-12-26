@@ -25,5 +25,24 @@ class LayananAutentikasi {
     return Pengguna.fromMap(profile);
   }
 
+  Future<Pengguna?> pulihkanSesi() async {
+    final authUser = _db.auth.currentUser;
+    if (authUser == null) return null;
+    final mapping = await _db.from('auth_pengguna')
+        .select('pengguna_id').eq('auth_user_id', authUser.id).maybeSingle();
+    if (mapping == null) {
+      await _db.auth.signOut();
+      return null;
+    }
+    final profile = await _db.from('pengguna')
+        .select('id,nama,peran,foto_id_url,kelas_id,aktif')
+        .eq('id', mapping['pengguna_id']).maybeSingle();
+    if (profile == null || profile['aktif'] != true) {
+      await _db.auth.signOut();
+      return null;
+    }
+    return Pengguna.fromMap(profile);
+  }
+
   Future<void> keluar() => _db.auth.signOut();
 }
