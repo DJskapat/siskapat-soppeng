@@ -21,6 +21,7 @@ Gunakan publishable key dari Supabase. Jangan pernah memasukkan service_role key
 ## Menyiapkan database
 
 Migrasi SQL di supabase/migrations harus ditinjau dan dijalankan berurutan setelah backup database:
+- 202612260000_base_schema.sql (baseline idempotent)
 - 202612260001_auth_pengguna_mapping.sql
 - 202612260002_rls_and_indexes.sql
 - 202612260003_scope_access_policies.sql
