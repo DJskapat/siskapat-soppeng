@@ -18,6 +18,25 @@ class _HalamanMasukState extends State<HalamanMasuk> {
   String? _galat;
 
   @override
+  void initState() {
+    super.initState();
+    _pulihkanSesi();
+  }
+
+  Future<void> _pulihkanSesi() async {
+    if (!Konstanta.supabaseConfigured) return;
+    try {
+      final profile = await LayananAutentikasi().pulihkanSesi();
+      if (!mounted || profile == null) return;
+      Navigator.of(context).pushReplacement(MaterialPageRoute(
+        builder: (_) => HalamanUtama(pengguna: profile),
+      ));
+    } catch (_) {
+      // If session restoration fails, allow a manual sign-in.
+    }
+  }
+
+  @override
   void dispose() { _email.dispose(); _sandi.dispose(); super.dispose(); }
 
   Future<void> _masuk() async {
