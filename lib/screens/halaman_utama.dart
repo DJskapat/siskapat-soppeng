@@ -64,6 +64,14 @@ class HalamanUtama extends StatelessWidget {
             onTap: () {
               if (item.$2 == 'Presensi QR') {
                 Navigator.push(context, MaterialPageRoute(builder: (_) => HalamanPresensi(pengguna: pengguna)));
+              } else if (item.$2 == 'Kehadiran Siswa') {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => HalamanKehadiranGuru(pengguna: pengguna)));
+              } else if (item.$2 == 'Jurnal Mengajar') {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => HalamanJurnalGuru(pengguna: pengguna)));
+              } else if (item.$2 == 'Riwayat Kehadiran') {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => HalamanRiwayatSiswa(pengguna: pengguna)));
+              } else if (item.$2 == 'Bimbingan Konseling' && pengguna.peran == PeranPengguna.siswa) {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => HalamanRiwayatBk(pengguna: pengguna)));
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${item.$2} disiapkan pada tahap modul berikutnya.')));
               }
