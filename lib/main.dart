@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/konstanta.dart';
@@ -9,7 +9,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('id_ID');
   if (Konstanta.supabaseConfigured) {
-    await Supabase.initialize(url: Konstanta.supabaseUrl, anonKey: Konstanta.supabasePublishableKey);
+    await Supabase.initialize(url: Konstanta.supabaseUrl, publishableKey: Konstanta.supabasePublishableKey);
   }
   runApp(const SiSKAApp());
 }

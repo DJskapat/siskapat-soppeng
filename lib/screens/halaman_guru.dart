@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/pengguna.dart';
@@ -70,7 +70,7 @@ class _HalamanKehadiranGuruState extends State<HalamanKehadiranGuru> {
             Expanded(child: OutlinedButton.icon(icon:const Icon(Icons.calendar_month), label:Text(DateFormat('dd MMM yyyy','id_ID').format(tanggal)),
               onPressed:() async { final v=await showDatePicker(context:context,initialDate:tanggal,firstDate:DateTime(2020),lastDate:DateTime(2100)); if(v!=null)setState(()=>tanggal=v); })),
             const SizedBox(width:8),
-            Expanded(child: DropdownButtonFormField<String>(value:jam,decoration:const InputDecoration(labelText:'Jam'),
+            Expanded(child: DropdownButtonFormField<String>(initialValue:jam,decoration:const InputDecoration(labelText:'Jam'),
               items:const ['1-2','3-4','5-6','7-8','9-10'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),
               onChanged:(v)=>setState(()=>jam=v??jam))),
           ])),
@@ -145,7 +145,7 @@ class _HalamanJurnalGuruState extends State<HalamanJurnalGuru> {
     body:ListView(padding:const EdgeInsets.all(16),children:[
       ListTile(title:const Text('Tanggal'),subtitle:Text(DateFormat('EEEE, dd MMMM yyyy','id_ID').format(tanggal)),
         trailing:const Icon(Icons.calendar_month),onTap:()async{final v=await showDatePicker(context:context,initialDate:tanggal,firstDate:DateTime(2020),lastDate:DateTime(2100));if(v!=null)setState(()=>tanggal=v);}),
-      DropdownButtonFormField<String>(value:jam,decoration:const InputDecoration(labelText:'Jam Mengajar'),
+      DropdownButtonFormField<String>(initialValue:jam,decoration:const InputDecoration(labelText:'Jam Mengajar'),
         items:const ['1-2','3-4','5-6','7-8','9-10'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),
         onChanged:(v)=>setState(()=>jam=v??jam)),
       const SizedBox(height:12),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -61,8 +61,10 @@ class _HalamanPresensiState extends State<HalamanPresensi> {
         try {
           await db.functions.invoke('kirim-presensi-ortu', body: {'presensi_id': saved['id']});
         } catch (_) {
-          if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Presensi tersimpan. Notifikasi orang tua belum terkirim.')));
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Presensi tersimpan. Notifikasi orang tua belum terkirim.')));
+          }
         }
       }
       if (mounted) Navigator.pop(context);

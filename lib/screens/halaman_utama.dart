@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/konstanta.dart';
 import '../models/pengguna.dart';
 import '../services/layanan_autentikasi.dart';
@@ -36,8 +36,10 @@ class HalamanUtama extends StatelessWidget {
       appBar: AppBar(title: const Text('SiSKA'), actions: [
         IconButton(tooltip: 'Keluar', icon: const Icon(Icons.logout), onPressed: () async {
           await LayananAutentikasi().keluar();
-          if (context.mounted) Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (_) => const HalamanMasuk()), (route) => false);
+          if (context.mounted) {
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (_) => const HalamanMasuk()), (route) => false);
+          }
         }),
       ]),
       body: ListView(padding: const EdgeInsets.all(16), children: [

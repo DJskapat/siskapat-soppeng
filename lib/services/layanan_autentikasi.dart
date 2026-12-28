@@ -7,20 +7,20 @@ class LayananAutentikasi {
   Future<Pengguna> masuk({required String email, required String kataSandi}) async {
     final auth = await _db.auth.signInWithPassword(email: email.trim(), password: kataSandi);
     final authId = auth.user?.id;
-    if (authId == null) throw AuthException('Akun tidak ditemukan.');
+    if (authId == null) throw const AuthException('Akun tidak ditemukan.');
 
     final mapping = await _db.from('auth_pengguna')
         .select('pengguna_id').eq('auth_user_id', authId).maybeSingle();
     if (mapping == null) {
       await _db.auth.signOut();
-      throw AuthException('Akun belum dihubungkan ke profil sekolah. Hubungi operator.');
+      throw const AuthException('Akun belum dihubungkan ke profil sekolah. Hubungi operator.');
     }
     final profile = await _db.from('pengguna')
         .select('id,nama,peran,foto_id_url,kelas_id,aktif')
         .eq('id', mapping['pengguna_id']).maybeSingle();
     if (profile == null || profile['aktif'] != true) {
       await _db.auth.signOut();
-      throw AuthException('Profil tidak aktif atau tidak ditemukan.');
+      throw const AuthException('Profil tidak aktif atau tidak ditemukan.');
     }
     return Pengguna.fromMap(profile);
   }
