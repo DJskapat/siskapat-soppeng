@@ -8,15 +8,19 @@ Aplikasi administrasi sekolah SMKN 4 Soppeng berbasis Flutter dan Supabase.
 2. Clone repository dan buka foldernya di Antigravity IDE.
 3. Karena platform Android belum digenerate di repository ini, jalankan sekali: flutter create --platforms=android .
 4. Jalankan flutter pub get.
-5. Jalankan aplikasi dengan konfigurasi Supabase:
+5. Salin `.env.example` menjadi `.env` di folder utama proyek.
+6. Isi `SUPABASE_URL` dengan URL proyek Supabase dan `SUPABASE_ANON_KEY` dengan Publishable Key proyek. File `.env` sudah diabaikan Git dan tidak akan dikirim ke repository.
+7. Jalankan aplikasi dengan PowerShell:
 
-   flutter run --dart-define=SUPABASE_URL=https://PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=PUBLISHABLE_KEY
+   `./run_siska.ps1`
 
-6. Untuk membuat APK:
+   Skrip tersebut otomatis menyertakan parameter `--dart-define` saat menjalankan `flutter run`, sehingga Anda tidak perlu mengetik parameter konfigurasi setiap kali.
 
-   flutter build apk --release --dart-define=SUPABASE_URL=https://PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=PUBLISHABLE_KEY
+8. Untuk membuat APK release, jalankan:
 
-Gunakan publishable key dari Supabase. Jangan pernah memasukkan service_role key ke aplikasi mobile atau repository.
+   `flutter build apk --release --dart-define=SUPABASE_URL=https://PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=PUBLISHABLE_KEY`
+
+Gunakan Publishable Key dari Supabase. Jangan pernah memasukkan `service_role` key atau Secret Key ke aplikasi mobile atau repository.
 
 ## Menyiapkan database
 
